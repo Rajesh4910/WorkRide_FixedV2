@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "285864705466",
+    "project_id": "workridefixed",
+    "storage_bucket": "workridefixed.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:285864705466:android:7010274a9a1788da953183",
+        "android_client_info": {
+          "package_name": "com.example.workride_fixed"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFdrlbRVzLAvMhqEdzGiV4VrtaK0Btfzg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
