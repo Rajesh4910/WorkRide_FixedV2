@@ -18,9 +18,9 @@ export function HostDashboardScreen() {
       <WrCard>
         <Text style={Typography.h2}>Hi {displayName} 👋</Text>
 
-          <Text style={{ marginTop: 6, color: Colors.success, fontWeight: '700' }}>
+          /*<Text style={{ marginTop: 6, color: Colors.success, fontWeight: '700' }}>
             DASHBOARD • BUILD 25-Dec • v3
-          </Text>
+          </Text>*/
 
         <Text style={[Typography.body, styles.subtitle]}>
           Manage your rides, requests, and earnings.

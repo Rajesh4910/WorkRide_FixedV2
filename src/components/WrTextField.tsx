@@ -1,47 +1,44 @@
 import React from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { Colors } from '@/theme/colors';
 import { Spacing } from '@/theme/spacing';
+import { Typography } from '@/theme/typography';
 
-type Props = {
+type Props = TextInputProps & {
   label: string;
-  value: string;
-  onChangeText: (v: string) => void;
-  placeholder?: string;
-  keyboardType?: 'default' | 'email-address' | 'number-pad' | 'phone-pad';
+  containerStyle?: object;
 };
 
-export function WrTextField({ label, value, onChangeText, placeholder, keyboardType = 'default' }: Props) {
+export function WrTextField({ label, containerStyle, style, ...rest }: Props) {
   return (
-    <View style={{ marginBottom: Spacing.md }}>
+    <View style={[styles.wrap, containerStyle]}>
       <Text style={styles.label}>{label}</Text>
+
       <TextInput
-        value={value}
-        placeholder={placeholder}
-        onChangeText={onChangeText}
-        keyboardType={keyboardType}
+        {...rest}
+        style={[styles.input, style]}
         placeholderTextColor={Colors.muted}
-        style={styles.input}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  wrap: {
+    marginTop: Spacing.md,
+  },
   label: {
+    ...(Typography?.body ?? {}),
     color: Colors.muted,
-    fontSize: 12,
-    fontWeight: '700',
-    marginBottom: 6,
+    marginBottom: 8,
   },
   input: {
-    backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: 14,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.md,
-    fontSize: 14,
+    backgroundColor: Colors.card,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     color: Colors.text,
   },
 });
